@@ -8,8 +8,13 @@
     "scheme": "ticketdawgweb",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.actionsa.poolpartytickets",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses camera to scan QR codes on tickets for event entry validation."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,11 +24,14 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.actionsa.poolpartytickets",
+      "permissions": ["android.permission.CAMERA"]
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
     },
     "plugins": [
       "expo-router",
@@ -38,8 +46,20 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Pool Party Tickets to access your camera to scan QR codes on tickets."
+        }
       ]
     ],
+    "scheme": "poolparty-tickets",
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    },
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true

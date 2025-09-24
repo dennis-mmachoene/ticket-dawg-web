@@ -1,24 +1,52 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AuthProvider } from '../context/AuthContext';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <StatusBar style="light" backgroundColor="#1a365d" />
+        <Stack
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#1a365d',
+            },
+            headerTintColor: '#fff',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+            },
+          }}
+        >
+          <Stack.Screen 
+            name="index" 
+            options={{ 
+              title: 'Login',
+              headerShown: false,
+            }} 
+          />
+          <Stack.Screen 
+            name="dashboard" 
+            options={{ 
+              title: 'Dashboard',
+              headerLeft: () => null, // Disable back button
+            }} 
+          />
+          <Stack.Screen 
+            name="issue-ticket" 
+            options={{ title: 'Issue Ticket' }} 
+          />
+          <Stack.Screen 
+            name="scan-ticket" 
+            options={{ title: 'Scan Ticket' }} 
+          />
+          <Stack.Screen 
+            name="admin/manage-users" 
+            options={{ title: 'Manage Users' }} 
+          />
+        </Stack>
+      </AuthProvider>
+    </SafeAreaProvider>
   );
 }
